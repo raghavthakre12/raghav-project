@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UrbanWear</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Navbar */
+nav {
+    background: #111;
+    color: white;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8') no-repeat center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    flex-direction: column;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 50px;
+}
+
+.hero button {
+    padding: 10px 20px;
+    border: none;
+    background: red;
+    color: white;
+    cursor: pointer;
+}
+
+/* Products */
+.products {
+    padding: 50px;
+    text-align: center;
+}
+
+.product-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.card {
+    border: 1px solid #ddd;
+    padding: 20px;
+    width: 200px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+button {
+    background: black;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* Cart */
+.cart {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background: #f4f4f4;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.cart h3 {
+    text-align: center;
+}
+
+/* Login */
+.login {
+    padding: 40px;
+    text-align: center;
+}
+
+input {
+    padding: 10px;
+    margin: 10px;
+}
+
+/* Footer */
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <h2>UrbanWear</h2>
+    <div>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#login">Login</a>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <h1>Upgrade Your Style</h1>
+    <p>Trendy Fashion Starts Here</p>
+    <button onclick="scrollToProducts()">Shop Now</button>
+</section>
+
+<!-- Products -->
+<section class="products" id="products">
+    <h2>Our Collection</h2>
+    <div class="product-grid">
+
+        <div class="card">
+            <h3>T-Shirt</h3>
+            <p>₹499</p>
+            <button onclick="addToCart('T-Shirt')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <h3>Jacket</h3>
+            <p>₹1499</p>
+            <button onclick="addToCart('Jacket')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <h3>Shoes</h3>
+            <p>₹1999</p>
+            <button onclick="addToCart('Shoes')">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Login -->
+<section class="login" id="login">
+    <h2>Login</h2>
+    <input type="text" id="user" placeholder="Username"><br>
+    <input type="password" id="pass" placeholder="Password"><br>
+    <button onclick="login()">Login</button>
+</section>
+
+<!-- Cart -->
+<div class="cart">
+    <h3>Cart</h3>
+    <ul id="cartItems"></ul>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 UrbanWear | All Rights Reserved</p>
+</footer>
+
+<script>
+let cart = [];
+let isLoggedIn = false;
+
+function scrollToProducts() {
+    document.getElementById("products").scrollIntoView();
+}
+
+function addToCart(item) {
+    if(!isLoggedIn){
+        alert("Please login first!");
+        return;
+    }
+    cart.push(item);
+    displayCart();
+}
+
+function displayCart() {
+    let list = document.getElementById("cartItems");
+    list.innerHTML = "";
+    cart.forEach(i => {
+        let li = document.createElement("li");
+        li.textContent = i;
+        list.appendChild(li);
+    });
+}
+
+function login() {
+    let user = document.getElementById("user").value;
+    let pass = document.getElementById("pass").value;
+
+    if(user === "admin" && pass === "1234") {
+        isLoggedIn = true;
+
+        alert("Login Successful!");
+
+        // Hide login section
+        document.querySelector(".login").style.display = "none";
+
+        // Show member area
+        document.getElementById("memberArea").style.display = "block";
+
+        // Update navbar
+        document.querySelector("nav div").innerHTML = 
+        `<span>Welcome, ${user}</span> 
+         <button onclick="logout()">Logout</button>`;
+    } else {
+        alert("Invalid Credentials");
+    }
+}
+
+function logout(){
+    isLoggedIn = false;
+    location.reload();
+}
+</script>
+</body>
+</html>
